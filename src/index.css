@@ -1,0 +1,219 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  :root {
+    /* Luxury Automotive - Deep Navy & Chrome */
+    --background: 220 35% 5%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 30% 8%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 30% 8%;
+    --popover-foreground: 210 20% 98%;
+
+    /* Chrome/Silver primary accent */
+    --primary: 210 15% 75%;
+    --primary-foreground: 220 35% 5%;
+
+    /* Deep blue secondary */
+    --secondary: 215 80% 45%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 220 25% 12%;
+    --muted-foreground: 215 15% 55%;
+
+    /* Gold accent for luxury touch */
+    --accent: 40 75% 55%;
+    --accent-foreground: 220 35% 5%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 220 20% 15%;
+    --input: 220 20% 15%;
+    --ring: 210 15% 75%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 220 30% 8%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 210 15% 75%;
+    --sidebar-primary-foreground: 220 35% 5%;
+    --sidebar-accent: 220 25% 12%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 220 20% 15%;
+    --sidebar-ring: 210 15% 75%;
+
+    /* Custom luxury tokens */
+    --chrome-gradient: linear-gradient(135deg, hsl(210 15% 85%), hsl(210 15% 60%), hsl(210 15% 85%));
+    --blue-gradient: linear-gradient(135deg, hsl(215 80% 35%), hsl(220 70% 25%));
+    --dark-gradient: linear-gradient(180deg, hsl(220 35% 5%), hsl(220 40% 3%));
+    --gold-gradient: linear-gradient(135deg, hsl(40 75% 55%), hsl(35 70% 45%));
+    --shadow-chrome: 0 4px 30px hsl(210 15% 75% / 0.15);
+    --shadow-luxury: 0 20px 60px hsl(0 0% 0% / 0.6);
+    --shadow-blue-glow: 0 0 50px hsl(215 80% 45% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-montserrat antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair;
+  }
+}
+
+@layer utilities {
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-montserrat {
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .text-gradient-chrome {
+    background: var(--chrome-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-chrome-gradient {
+    background: var(--chrome-gradient);
+  }
+
+  .bg-blue-gradient {
+    background: var(--blue-gradient);
+  }
+
+  .bg-dark-gradient {
+    background: var(--dark-gradient);
+  }
+
+  .bg-gold-gradient {
+    background: var(--gold-gradient);
+  }
+
+  .shadow-chrome {
+    box-shadow: var(--shadow-chrome);
+  }
+
+  .shadow-luxury {
+    box-shadow: var(--shadow-luxury);
+  }
+
+  .shadow-blue-glow {
+    box-shadow: var(--shadow-blue-glow);
+  }
+
+  .border-chrome {
+    border-image: var(--chrome-gradient) 1;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.5s ease-out;
+  }
+
+  .glass-effect {
+    backdrop-filter: blur(20px);
+    background: hsl(220 30% 8% / 0.8);
+  }
+
+  .chrome-border {
+    border: 1px solid transparent;
+    background: linear-gradient(hsl(220 30% 8%), hsl(220 30% 8%)) padding-box,
+                var(--chrome-gradient) border-box;
+  }
+
+  /* Hide scrollbar for horizontal nav */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(220 35% 5%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(210 15% 30%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(210 15% 50%);
+}
